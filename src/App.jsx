@@ -2,16 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer'; // 1. Footer import kiya
 import Favorites from './Pages/Favorites';
 import Home from './Pages/Home';
 import Loader from './components/Loader';
 
 const App = () => {
   const [loading, setLoading] = useState(true);
-  const location = useLocation(); // Page transitions ke liye zaruri hai
+  const location = useLocation();
 
   useEffect(() => {
-    // Artificial delay for branding, real apps mein ye assets loading par depend karta hai
     const timer = setTimeout(() => {
       setLoading(false);
     }, 2500);
@@ -32,7 +32,6 @@ const App = () => {
           >
             <Navbar />
             <main className="page-content">
-              {/* AnimatePresence for Page Transitions */}
               <AnimatePresence mode="wait">
                 <Routes location={location} key={location.pathname}>
                   <Route path='/' element={<Home />} />
@@ -40,6 +39,10 @@ const App = () => {
                 </Routes>
               </AnimatePresence>
             </main>
+            
+            {/* 2. Footer ko yahan call kiya taake ye har page ke niche aaye */}
+            <Footer /> 
+
           </motion.div>
         )}
       </AnimatePresence>
