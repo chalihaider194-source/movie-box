@@ -1,47 +1,63 @@
 .movie-footer {
-  background: rgba(10, 10, 10, 0.95);
+  background: linear-gradient(to top, #000 0%, #0a0a0a 100%); /* Depth effect */
   color: #ffffff;
-  padding: 50px 0 20px 0;
-  margin-top: 50px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 80px 0 30px 0; /* Zyada space professional lagti hai */
+  margin-top: 100px;
+  border-top: 1px solid rgba(229, 9, 20, 0.2); /* Red tint border */
+  overflow: hidden;
 }
 
 .footer-content {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   flex-wrap: wrap;
-  padding: 0 20px;
+  padding: 0 40px;
 }
 
 .footer-section {
   flex: 1;
-  margin-bottom: 30px;
-  min-width: 250px;
+  margin-bottom: 40px;
+  min-width: 200px;
 }
 
 .footer-logo {
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
 }
 
 .footer-logo span {
-  color: #e50914; /* Netflix Red style */
+  color: #e50914;
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
 }
 
 .footer-section p {
-  color: #bbb;
-  line-height: 1.6;
-  font-size: 14px;
+  color: #999;
+  line-height: 1.8;
+  font-size: 15px;
+  max-width: 300px;
 }
 
 .footer-section h3 {
-  font-size: 18px;
-  margin-bottom: 20px;
+  font-size: 20px;
+  margin-bottom: 25px;
   color: #fff;
+  position: relative;
+}
+
+/* Heading ke niche choti red line */
+.footer-section h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 30px;
+  height: 2px;
+  background: #e50914;
 }
 
 .footer-section ul {
@@ -50,43 +66,86 @@
 }
 
 .footer-section ul li {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .footer-section ul li a {
-  color: #bbb;
+  color: #999;
   text-decoration: none;
-  transition: 0.3s;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
 }
 
 .footer-section ul li a:hover {
-  color: #e50914;
-  padding-left: 5px;
+  color: #fff;
+  transform: translateX(10px);
 }
 
-.social-icons a {
-  color: #fff;
-  font-size: 20px;
-  margin-right: 15px;
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social-links a {
+  color: #999;
+  text-decoration: none;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  transition: all 0.4s ease;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  background-color: #e50914;
+  border-radius: 50%;
+  margin-right: 12px;
+  display: inline-block;
+  opacity: 0.6;
   transition: 0.3s;
 }
 
-.social-icons a:hover {
-  color: #e50914;
-  transform: translateY(-5px);
-  display: inline-block;
+.social-links a:hover {
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.social-links a:hover .dot {
+  opacity: 1;
+  box-shadow: 0 0 10px #e50914;
 }
 
 .footer-bottom {
   text-align: center;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 30px;
-  font-size: 13px;
-  color: #888;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 50px;
+  font-size: 14px;
+  color: #666;
 }
 
 .footer-bottom span {
   color: #fff;
-  font-weight: bold;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-section h3::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .footer-section p {
+    margin: 0 auto;
+  }
+  .social-links a {
+    justify-content: center;
+  }
 }

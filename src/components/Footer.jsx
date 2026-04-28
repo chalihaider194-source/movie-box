@@ -1,41 +1,78 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import './Footer.css';
 
 const Footer = () => {
+  // Animation Variants
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
+    }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2 // Har section thori dair baad aayega
+      }
+    }
+  };
+
   return (
     <footer className="movie-footer">
-      <div className="footer-content">
-        <div className="footer-section about">
+      <motion.div 
+        className="footer-content"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible" // Scroll karne par trigger hoga
+        viewport={{ once: true, amount: 0.3 }} // Sirf ek baar animate hoga
+      >
+        <motion.div className="footer-section about" variants={fadeInUp}>
           <h2 className="footer-logo">MOVIE<span>MANIA</span></h2>
           <p>
             Aapki pasandida movies aur shows ka global hub. Explore karein cinematic dunya ko ek naye andaz mein.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="footer-section links">
+        <motion.div className="footer-section links" variants={fadeInUp}>
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="#">Home</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/favorites">Favorites</a></li>
             <li><a href="#">Trending</a></li>
             <li><a href="#">Top Rated</a></li>
-            <li><a href="#">My List</a></li>
           </ul>
-        </div>
+        </motion.div>
 
-        <div className="footer-section social">
+        <motion.div className="footer-section social" variants={fadeInUp}>
           <h3>Follow Us</h3>
-          <div className="social-icons">
-            <a href="#"><i className="fab fa-facebook"></i></a>
-            <a href="#"><i className="fab fa-instagram"></i></a>
-            <a href="#"><i className="fab fa-github"></i></a>
-            <a href="#"><i className="fab fa-twitter"></i></a>
+          <div className="social-links">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+              <span className="dot"></span> Facebook
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <span className="dot"></span> Instagram
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <span className="dot"></span> GitHub
+            </a>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      <div className="footer-bottom">
+      <motion.div 
+        className="footer-bottom"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ delay: 0.8 }}
+      >
         <p>&copy; 2026 Movie Mania | Designed by <span>Ali Haider</span></p>
-      </div>
+      </motion.div>
     </footer>
   );
 };
