@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Facebook, Instagram, Github, Twitter, ExternalLink } from 'lucide-react'; // Icons import kiye
 import './Footer.css';
 
 const Footer = () => {
-  // Animation Variants
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: { 
@@ -17,9 +17,7 @@ const Footer = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2 // Har section thori dair baad aayega
-      }
+      transition: { staggerChildren: 0.2 }
     }
   };
 
@@ -29,8 +27,8 @@ const Footer = () => {
         className="footer-content"
         variants={staggerContainer}
         initial="hidden"
-        whileInView="visible" // Scroll karne par trigger hoga
-        viewport={{ once: true, amount: 0.3 }} // Sirf ek baar animate hoga
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
       >
         <motion.div className="footer-section about" variants={fadeInUp}>
           <h2 className="footer-logo">MOVIE<span>MANIA</span></h2>
@@ -53,13 +51,13 @@ const Footer = () => {
           <h3>Follow Us</h3>
           <div className="social-links">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-              <span className="dot"></span> Facebook
+              <Facebook size={18} className="footer-icon" /> Facebook
             </a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-              <span className="dot"></span> Instagram
+              <Instagram size={18} className="footer-icon" /> Instagram
             </a>
             <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-              <span className="dot"></span> GitHub
+              <Github size={18} className="footer-icon" /> GitHub
             </a>
           </div>
         </motion.div>
