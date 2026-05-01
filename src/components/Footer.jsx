@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Github, Twitter, ExternalLink } from 'lucide-react'; // Icons import kiye
+// React Icons se Font Awesome icons import kiye gaye hain
+import { FaFacebookF, FaInstagram, FaGithub } from 'react-icons/fa';
 import './Footer.css';
 
 const Footer = () => {
@@ -51,13 +52,13 @@ const Footer = () => {
           <h3>Follow Us</h3>
           <div className="social-links">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-              <Facebook size={18} className="footer-icon" /> Facebook
+              <FaFacebookF className="footer-icon" style={{ marginRight: '8px' }} /> Facebook
             </a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-              <Instagram size={18} className="footer-icon" /> Instagram
+              <FaInstagram className="footer-icon" style={{ marginRight: '8px' }} /> Instagram
             </a>
             <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-              <Github size={18} className="footer-icon" /> GitHub
+              <FaGithub className="footer-icon" style={{ marginRight: '8px' }} /> GitHub
             </a>
           </div>
         </motion.div>

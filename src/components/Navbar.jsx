@@ -5,78 +5,92 @@ import "./Navbar.css";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false); // Mobile menu state
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Parent animation variants for links
-  const navListVariants = {
-    hidden: { opacity: 0 },
-    visible: {
+  // Professional Reveal: Circle expand effect
+  const menuVariants = {
+    closed: { 
+      opacity: 0,
+      clipPath: "circle(0% at 90% 5%)",
+      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] }
+    },
+    opened: { 
       opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.5 }
+      clipPath: "circle(150% at 90% 5%)",
+      transition: { 
+        duration: 0.8, 
+        ease: [0.16, 1, 0.3, 1],
+        staggerChildren: 0.1,
+        delayChildren: 0.2 
+      } 
     }
   };
 
-  const itemVariants = {
-    hidden: { y: -20, opacity: 0 },
-    visible: { y: 0, opacity: 1 }
+  const linkVariants = {
+    closed: { opacity: 0, y: 30, rotateX: 30 },
+    opened: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.6 } }
   };
 
   return (
-    <motion.nav 
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "circOut" }}
-      className={`nav-container ${scrolled ? 'nav-scrolled' : ''}`}
-    >
+    <nav className={`nav-container ${scrolled ? 'nav-scrolled' : ''}`}>
       <div className="logo">
         <Link to="/">MOVIE<span>MANIA</span></Link>
       </div>
 
-      {/* Desktop Menu */}
-      <motion.div 
-        className="list-item desktop-menu"
-        variants={navListVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-          <Link to="/" className="nav-link">Home</Link>
-        </motion.div>
-        
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-          <Link to="/favorites" className="nav-link">Favorites</Link>
-        </motion.div>
-      </motion.div>
-
-      {/* Mobile Toggle Button */}
-      <div className="menu-icon" onClick={() => setIsOpen(!isOpen)}>
-        <span className={isOpen ? "line open" : "line"}></span>
-        <span className={isOpen ? "line open" : "line"}></span>
-        <span className={isOpen ? "line open" : "line"}></span>
+      {/* Desktop Navigation */}
+      <div className="desktop-menu">
+        <Link to="/" className="nav-link">Home</Link>
+        <Link to="/favorites" className="nav-link">Favorites</Link>
+        <button className="search-icon-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Advanced Minimal Hamburger */}
+      <div className={`menu-toggle ${isOpen ? 'active' : ''}`} onClick={() => setIsOpen(!isOpen)}>
+        <span className="line-1"></span>
+        <span className="line-2"></span>
+      </div>
+
+      {/* Premium Mobile Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="mobile-menu"
+            variants={menuVariants}
+            initial="closed"
+            animate="opened"
+            exit="closed"
+            className="mobile-overlay"
           >
-            <Link to="/" onClick={() => setIsOpen(false)}>Home</Link>
-            <Link to="/favorites" onClick={() => setIsOpen(false)}>Favorites</Link>
+            <div className="vignette-effect"></div>
+            
+            <div className="mobile-links-container">
+              <motion.div variants={linkVariants} className="m-link">
+                <Link to="/" onClick={() => setIsOpen(false)}>Home</Link>
+              </motion.div>
+              
+              <motion.div variants={linkVariants} className="m-link">
+                <Link to="/favorites" onClick={() => setIsOpen(false)}>Favorites</Link>
+              </motion.div>
+
+              <motion.div variants={linkVariants} className="m-action">
+                <button className="explore-btn">START EXPLORING</button>
+              </motion.div>
+            </div>
+            
+            <div className="mobile-social-copy">
+              <p>© 2026 MOVIE MANIA</p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 };
 
